@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Хвостики — ветеринарная клиника</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF7F2',
+            terracotta: '#D9652B',
+            sage: '#C5D3C7',
+            oliveLime: '#A9B85B',
+            oliveDark: '#6E7652',
+            forestInk: '#2C3022'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Montserrat', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Тонкие текстуры и плавные переходы */
+    body {
+      background-color: #FAF7F2;
+      color: #2C3022;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+    }
+
+    .paper-grain {
+      background-color: #FAF7F2;
+      background-image:
+        radial-gradient(circle at 8% 6%, rgba(169, 184, 91, 0.16) 0%, transparent 36%),
+        radial-gradient(circle at 92% 10%, rgba(217, 101, 43, 0.11) 0%, transparent 34%),
+        radial-gradient(circle at 78% 44%, rgba(197, 211, 199, 0.38) 0%, transparent 40%),
+        radial-gradient(circle at 14% 72%, rgba(169, 184, 91, 0.12) 0%, transparent 38%),
+        radial-gradient(circle at 86% 86%, rgba(217, 101, 43, 0.08) 0%, transparent 35%),
+        radial-gradient(rgba(110, 118, 82, 0.065) 1px, transparent 0),
+        radial-gradient(rgba(217, 101, 43, 0.04) 1px, transparent 0);
+      background-size:
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        100% 100%,
+        26px 26px,
+        26px 26px;
+      background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 13px 13px;
+    }
+
+    @keyframes floatBlob {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(24px, -18px, 0) scale(1.06); }
+    }
+
+    .bg-blob {
+      animation: floatBlob 14s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .bg-blob-slow {
+      animation: floatBlob 18s ease-in-out reverse infinite;
+      will-change: transform;
+    }
+
+    /* Плавный бесшовный фон для секции услуг без резких горизонтальных границ */
+    .sage-fade-section {
+      background: linear-gradient(
+        180deg,
+        rgba(197, 211, 199, 0) 0%,
+        rgba(197, 211, 199, 0.34) 14%,
+        rgba(197, 211, 199, 0.38) 86%,
+        rgba(197, 211, 199, 0) 100%
+      );
+    }
+
+    /* Анимация появления большого логотипа из правого края экрана при загрузке */
+    @keyframes logoSlideInRight {
+      0% {
+        opacity: 0;
+        transform: translate3d(100%, -50%, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, -50%, 0);
+      }
+    }
+
+    .hero-logo-enter {
+      animation: logoSlideInRight 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    /* Мягкое жёлтое свечение позади логотипа, появляющееся после его выезда */
+    @keyframes logoGlowFadeIn {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.85);
+      }
+      100% {
+        opacity: 0.72;
+        transform: translate(-50%, -50%) scale(1);
+      }
+    }
+
+    .hero-logo-glow {
+      position: absolute;
+      left: 52%;
+      top: 52%;
+      width: 78%;
+      height: 78%;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 223, 128, 0.55) 0%, rgba(255, 212, 96, 0.24) 45%, rgba(255, 212, 96, 0) 72%);
+      filter: blur(42px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: -1;
+      animation: logoGlowFadeIn 1.4s ease-out 1.05s forwards;
+      will-change: opacity, transform;
+    }
+
+    /* Анимация спокойного «дыхания» большого логотипа */
+    @keyframes logoBreathe {
+      0%, 100% {
+        transform: scale(1) translateY(0);
+      }
+      50% {
+        transform: scale(1.028) translateY(-6px);
+      }
+    }
+
+    .hero-logo-breathe {
+      animation: logoBreathe 6.5s ease-in-out infinite;
+      transform-origin: right center;
+      will-change: transform;
+    }
+
+    /* Подмигивание глаза собаки */
+    @keyframes dogBlink {
+      0%, 86%, 91%, 100% {
+        transform: scaleY(1);
+      }
+      88.5% {
+        transform: scaleY(0.12);
+      }
+    }
+
+    /* Подмигивание глаза кошки (чуть со сдвигом по времени) */
+    @keyframes catBlink {
+      0%, 42%, 47%, 100% {
+        transform: scaleY(1);
+      }
+      44.5% {
+        transform: scaleY(0.12);
+      }
+    }
+
+    .dog-eye-blink {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: dogBlink 7s ease-in-out infinite;
+    }
+
+    .cat-eye-blink {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: catBlink 7s ease-in-out infinite;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tab-btn.active {
+      background-color: #D9652B;
+      color: #FAF7F2;
+      box-shadow: 0 10px 24px -10px rgba(217, 101, 43, 0.7);
+    }
+  </style>
+</head>
+<body class="paper-grain antialiased selection:bg-terracotta/20 selection:text-forestInk">
+  <!-- Шапка сайта -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-cream/65 border-b border-oliveDark/10 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 shrink-0 group" aria-label="Хвостики — главная">
+        <!-- Точный SVG-логотип по мотивам logo_pes_us_2.png -->
+        <svg class="w-11 h-11 brand-mark-svg transition-transform duration-300 group-hover:scale-105" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Знак ветеринарной клиники Хвостики">
+          <defs>
+            <mask id="logoMaskHeader" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+              <rect width="1024" height="1024" fill="#FFFFFF"/>
+              <!-- Вырез глаза собаки -->
+              <path d="M614 416C654 416 704 438 718 474C730 505 712 544 676 547C646 549 622 524 608 492C598 468 594 416 614 416Z" fill="#000000"/>
+              <!-- Негативный силуэт кошки в правом нижнем углу -->
+              <path d="M566 1018C572 908 616 792 716 694C732 678 746 668 756 675C766 682 762 726 756 774C792 778 824 794 846 822C864 845 878 852 898 856C922 861 934 880 932 908C929 952 896 994 846 1014C812 1024 714 1024 566 1018Z" fill="#000000"/>
+            </mask>
+          </defs>
+          <g mask="url(#logoMaskHeader)">
+            <!-- Левое ухо собаки -->
+            <path d="M538 38C568 38 596 144 626 254C631 272 622 284 604 283L476 273C464 272 460 262 460 246C460 154 498 38 538 38Z" fill="#D9652B"/>
+            <!-- Основной профиль головы и правое ухо собаки -->
+            <path d="M706 4C734 4 762 56 802 128C884 274 996 452 1004 686C1011 878 938 996 798 1016C846 984 886 942 890 902C893 876 878 864 854 859C832 854 816 838 802 818C784 794 760 786 736 786C742 742 746 700 738 692C730 684 714 696 694 716C626 784 584 868 570 936C416 894 254 786 142 634C64 528 20 426 20 356C20 310 52 292 122 292L678 304C656 178 656 4 706 4Z" fill="#D9652B"/>
+          </g>
+          <!-- Глаз вписанной кошки -->
+          <path d="M786 812C808 812 824 824 824 842C824 862 804 884 780 884C762 884 754 868 758 848C762 828 772 812 786 812Z" fill="#D9652B"/>
+        </svg>
+        <div class="leading-none">
+          <span class="block font-display font-extrabold text-xl sm:text-2xl tracking-tight text-forestInk" style="font-family: 'Montserrat', sans-serif;">Хвостики</span>
+          <span class="block text-[10px] font-semibold tracking-[0.22em] text-oliveDark mt-1">ВЕТКЛИНИКА</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-forestInk/85">
+        <a href="#services" class="hover:text-terracotta transition-colors">Услуги</a>
+        <a href="#prices" class="hover:text-terracotta transition-colors">Цены</a>
+        <a href="#doctors" class="hover:text-terracotta transition-colors">Врачи</a>
+        <a href="#brand" class="hover:text-terracotta transition-colors">О клинике</a>
+        <a href="#contacts" class="hover:text-terracotta transition-colors">Контакты</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="#booking" class="px-5 py-2.5 rounded-full bg-terracotta text-cream text-sm font-semibold hover:bg-forestInk transition-colors shadow-sm">
+          Записаться
+        </a>
+        <button id="burgerBtn" type="button" class="lg:hidden p-2.5 rounded-xl text-forestInk hover:bg-sage/40" aria-label="Открыть меню" aria-expanded="false">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Мобильное меню -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-oliveDark/15 bg-cream px-4 py-4 space-y-2 text-sm font-medium">
+      <a href="#services" class="block py-2 px-3 rounded-xl hover:bg-sage/40">Услуги</a>
+      <a href="#prices" class="block py-2 px-3 rounded-xl hover:bg-sage/40">Цены</a>
+      <a href="#doctors" class="block py-2 px-3 rounded-xl hover:bg-sage/40">Врачи</a>
+      <a href="#brand" class="block py-2 px-3 rounded-xl hover:bg-sage/40">О клинике</a>
+      <a href="#contacts" class="block py-2 px-3 rounded-xl hover:bg-sage/40">Контакты</a>
+    </div>
+  </header>
+
+  <main id="top" class="overflow-x-clip">
+    <!-- Главный экран (Hero) -->
+    <section class="relative pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <!-- Декоративные мягкие цветовые пятна на фоне -->
+      <div class="pointer-events-none absolute -top-24 right-[-6%] w-[420px] h-[420px] sm:w-[560px] sm:h-[560px] rounded-full bg-oliveLime/20 blur-3xl bg-blob" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute bottom-[-120px] left-[28%] w-[320px] h-[320px] sm:w-[440px] sm:h-[440px] rounded-full bg-terracotta/10 blur-3xl bg-blob-slow" aria-hidden="true"></div>
+
+      <!-- Большой оригинальный логотип клиники, прижатый к правому краю без промежутка -->
+      <div class="pointer-events-none hidden lg:block absolute right-0 top-1/2 z-0 hero-logo-enter" aria-hidden="true">
+        <div class="hero-logo-glow"></div>
+        <svg class="brand-mark-svg hero-logo-breathe w-[44vw] max-w-[680px] min-w-[440px] xl:w-[46vw] xl:max-w-[740px] h-auto block drop-shadow-[0_24px_45px_rgba(44,48,34,0.12)]" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <mask id="logoMaskHero" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+              <rect width="1024" height="1024" fill="#FFFFFF"/>
+              <!-- Вырез глаза собаки (с анимацией подмигивания) -->
+              <path class="dog-eye-blink" d="M614 416C654 416 704 438 718 474C730 505 712 544 676 547C646 549 622 524 608 492C598 468 594 416 614 416Z" fill="#000000"/>
+              <!-- Негативный силуэт кошки в правом нижнем углу -->
+              <path d="M566 1018C572 908 616 792 716 694C732 678 746 668 756 675C766 682 762 726 756 774C792 778 824 794 846 822C864 845 878 852 898 856C922 861 934 880 932 908C929 952 896 994 846 1014C812 1024 714 1024 566 1018Z" fill="#000000"/>
+            </mask>
+          </defs>
+          <g mask="url(#logoMaskHero)">
+            <!-- Левое ухо собаки -->
+            <path d="M538 38C568 38 596 144 626 254C631 272 622 284 604 283L476 273C464 272 460 262 460 246C460 154 498 38 538 38Z" fill="#D9652B"/>
+            <!-- Основной профиль головы и правое ухо собаки -->
+            <path d="M706 4C734 4 762 56 802 128C884 274 996 452 1004 686C1011 878 938 996 798 1016C846 984 886 942 890 902C893 876 878 864 854 859C832 854 816 838 802 818C784 794 760 786 736 786C742 742 746 700 738 692C730 684 714 696 694 716C626 784 584 868 570 936C416 894 254 786 142 634C64 528 20 426 20 356C20 310 52 292 122 292L678 304C656 178 656 4 706 4Z" fill="#D9652B"/>
+          </g>
+          <!-- Глаз вписанной кошки (с анимацией подмигивания) -->
+          <path class="cat-eye-blink" d="M786 812C808 812 824 824 824 842C824 862 804 884 780 884C762 884 754 868 758 848C762 828 772 812 786 812Z" fill="#D9652B"/>
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-xl xl:max-w-2xl space-y-7">
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-forestInk">
+            Забота, которую <span class="text-terracotta">чувствуют</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-forestInk/80 max-w-xl leading-relaxed">
+            Спокойные кабинеты без резких запахов, точная диагностика и честный подход к лечению. Мы создаём среду, где питомец не испытывает лишнего стресса, а владелец получает понятный план действий.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#booking" class="px-7 py-3.5 rounded-2xl bg-terracotta text-cream font-semibold text-sm sm:text-base hover:bg-forestInk transition-all shadow-lg shadow-terracotta/25">
+              Записаться на приём
+            </a>
+            <a href="#prices" class="px-7 py-3.5 rounded-2xl bg-white text-forestInk font-semibold text-sm sm:text-base hover:bg-oliveLime hover:text-white transition-all shadow-sm">
+              Прайс-лист
+            </a>
+          </div>
+
+          <!-- Карточки режима работы -->
+          <div class="grid sm:grid-cols-2 gap-4 pt-2">
+            <div class="p-4 rounded-2xl bg-white/80 flex items-start gap-3.5 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-sage/70 flex items-center justify-center text-forestInk font-display font-bold shrink-0">
+                24/7
+              </div>
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-oliveDark">Стационар и экстренная помощь</div>
+                <div class="font-display font-bold text-base text-forestInk mt-0.5">Круглосуточно, без выходных</div>
+              </div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/80 flex items-start gap-3.5 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-oliveLime/30 flex items-center justify-center text-forestInk font-display font-bold shrink-0">
+                ЧГ
+              </div>
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-oliveDark">Плановый приём и груминг</div>
+                <div class="font-display font-bold text-base text-forestInk mt-0.5">09:00–22:00 ежедневно</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Услуги и цены -->
+    <section id="services" class="py-20 sm:py-28 sage-fade-section reveal">
+      <div id="prices" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl text-left mb-10">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Прозрачный прайс-лист</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forestInk mt-2">
+            Услуги и цены
+          </h2>
+          <p class="text-sm sm:text-base text-forestInk/75 mt-3 max-w-xl">
+            Стоимость указана в рублях. Точный объём манипуляций врач согласует с вами до начала процедуры.
+          </p>
+        </div>
+
+        <!-- Интерактивные вкладки категорий -->
+        <div class="flex flex-wrap gap-2.5 mb-8" role="tablist" aria-label="Категории услуг">
+          <button type="button" role="tab" aria-selected="true" data-category="therapy" class="tab-btn active px-5 py-2.5 rounded-full bg-cream text-forestInk text-sm font-semibold transition-all">
+            Терапия и профилактика
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-category="surgery" class="tab-btn px-5 py-2.5 rounded-full bg-cream text-forestInk text-sm font-semibold transition-all">
+            Хирургия и стоматология
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-category="diagnostics" class="tab-btn px-5 py-2.5 rounded-full bg-cream text-forestInk text-sm font-semibold transition-all">
+            Диагностика и анализы
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-category="grooming" class="tab-btn px-5 py-2.5 rounded-full bg-cream text-forestInk text-sm font-semibold transition-all">
+            Груминг и уход
+          </button>
+        </div>
+
+        <!-- Контейнер карточек услуг -->
+        <div id="servicesGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- Команда врачей -->
+    <section id="doctors" class="py-16 sm:py-24 reveal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-left max-w-2xl mb-12">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-oliveDark">Специалисты</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-forestInk mt-2">
+            Команда врачей «Хвостиков»
+          </h2>
+          <p class="text-sm sm:text-base text-forestInk/75 mt-3">
+            Врачи регулярно повышают квалификацию и ведут приём по принципам доказательной ветеринарии.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="rounded-3xl bg-white/85 p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="w-16 h-16 rounded-2xl bg-sage flex items-center justify-center font-display font-extrabold text-xl text-forestInk mb-5">
+                ЕС
+              </div>
+              <h3 class="font-display font-bold text-lg text-forestInk">Елена Соколова</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-terracotta mt-1">Главный врач, терапевт</p>
+              <p class="text-sm text-forestInk/75 mt-3 leading-relaxed">
+                12 лет опыта. Специализируется на сложных терапевтических случаях, нефрологии и ведении пожилых животных.
+              </p>
+            </div>
+            <button type="button" data-doctor="Елена Соколова" class="book-doctor-btn mt-5 w-full py-2.5 rounded-xl bg-cream text-sm font-semibold text-forestInk hover:bg-terracotta hover:text-cream transition-colors">
+              Записаться к врачу
+            </button>
+          </article>
+
+          <article class="rounded-3xl bg-white/85 p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="w-16 h-16 rounded-2xl bg-terracotta/15 flex items-center justify-center font-display font-extrabold text-xl text-terracotta mb-5">
+                АВ
+              </div>
+              <h3 class="font-display font-bold text-lg text-forestInk">Артём Воронов</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-terracotta mt-1">Хирург, травматолог</p>
+              <p class="text-sm text-forestInk/75 mt-3 leading-relaxed">
+                Малоинвазивные операции, остеосинтез и бережная анестезиологическая поддержка пациентов любого возраста.
+              </p>
+            </div>
+            <button type="button" data-doctor="Артём Воронов" class="book-doctor-btn mt-5 w-full py-2.5 rounded-xl bg-cream text-sm font-semibold text-forestInk hover:bg-terracotta hover:text-cream transition-colors">
+              Записаться к врачу
+            </button>
+          </article>
+
+          <article class="rounded-3xl bg-white/85 p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="w-16 h-16 rounded-2xl bg-oliveLime/30 flex items-center justify-center font-display font-extrabold text-xl text-forestInk mb-5">
+                МК
+              </div>
+              <h3 class="font-display font-bold text-lg text-forestInk">Мария Крылова</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-terracotta mt-1">Врач УЗ-диагностики, кардиолог</p>
+              <p class="text-sm text-forestInk/75 mt-3 leading-relaxed">
+                Эхокардиография, скрининг породных предрасположенностей и подробные протоколы обследований.
+              </p>
+            </div>
+            <button type="button" data-doctor="Мария Крылова" class="book-doctor-btn mt-5 w-full py-2.5 rounded-xl bg-cream text-sm font-semibold text-forestInk hover:bg-terracotta hover:text-cream transition-colors">
+              Записаться к врачу
+            </button>
+          </article>
+
+          <article class="rounded-3xl bg-white/85 p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
+            <div>
+              <div class="w-16 h-16 rounded-2xl bg-forestInk text-cream flex items-center justify-center font-display font-extrabold text-xl mb-5">
+                ДБ
+              </div>
+              <h3 class="font-display font-bold text-lg text-forestInk">Дмитрий Белов</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-terracotta mt-1">Стоматолог, ратолог</p>
+              <p class="text-sm text-forestInk/75 mt-3 leading-relaxed">
+                Ультразвуковая санация ротовой полости, дентальный рентген и лечение декоративных грызунов и кроликов.
+              </p>
+            </div>
+            <button type="button" data-doctor="Дмитрий Белов" class="book-doctor-btn mt-5 w-full py-2.5 rounded-xl bg-cream text-sm font-semibold text-forestInk hover:bg-terracotta hover:text-cream transition-colors">
+              Записаться к врачу
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- О клинике и преимущества (в стиле тёмного блока) -->
+    <section id="brand" class="px-3 sm:px-6 lg:px-8 reveal">
+      <div class="max-w-7xl mx-auto py-16 sm:py-24 px-6 sm:px-10 lg:px-14 bg-forestInk text-cream rounded-3xl sm:rounded-[2.5rem] shadow-xl forest-island-section space-y-12">
+        <div class="max-w-2xl text-left">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-oliveLime">О клинике</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-2">
+            Почему выбирают «Хвостики»
+          </h2>
+          <p class="text-sm sm:text-base text-sage mt-3 leading-relaxed">
+            Мы спроектировали клинику так, чтобы визит к врачу был комфортным и для питомца, и для владельца: без резких запахов, суеты и долгих очередей.
+          </p>
+        </div>
+
+        <!-- Ключевые показатели клиники в 5 карточках -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div class="rounded-2xl overflow-hidden bg-cream text-forestInk">
+            <div class="h-24 bg-[#EFE7DB] flex items-center justify-center">
+              <span class="font-display font-extrabold text-3xl text-terracotta">14+</span>
+            </div>
+            <div class="p-4">
+              <div class="text-xs font-semibold text-oliveDark">Опыт врачей</div>
+              <div class="font-display font-bold text-sm mt-1">Лет практики</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-cream text-forestInk">
+            <div class="h-24 bg-[#D9652B] flex items-center justify-center p-2">
+              <span class="font-display font-extrabold text-3xl text-cream">24/7</span>
+            </div>
+            <div class="p-4">
+              <div class="text-xs font-semibold text-oliveDark">Стационар</div>
+              <div class="font-display font-bold text-sm mt-1">Круглосуточно</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-cream text-forestInk">
+            <div class="h-24 bg-[#C5D3C7] flex items-center justify-center">
+              <span class="font-display font-extrabold text-3xl text-forestInk">2 зоны</span>
+            </div>
+            <div class="p-4">
+              <div class="text-xs font-semibold text-oliveDark">Комфорт</div>
+              <div class="font-display font-bold text-sm mt-1">Кошки и собаки</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-cream text-forestInk">
+            <div class="h-24 bg-[#A9B85B] flex items-center justify-center">
+              <span class="font-display font-extrabold text-3xl text-forestInk">15 мин</span>
+            </div>
+            <div class="p-4">
+              <div class="text-xs font-semibold text-oliveDark">Экспресс-тесты</div>
+              <div class="font-display font-bold text-sm mt-1">Своя лаборатория</div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden bg-[#3F4632] text-forestInk col-span-2 sm:col-span-1 border-0">
+            <div class="h-24 bg-[#3F4632] flex items-center justify-center">
+              <span class="font-display font-extrabold text-3xl text-oliveLime">4.9</span>
+            </div>
+            <div class="p-4 bg-cream">
+              <div class="text-xs font-semibold text-oliveDark">Отзывы</div>
+              <div class="font-display font-bold text-sm mt-1">Оценка гостей</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Подробности о подходе и условиях -->
+        <div class="grid lg:grid-cols-2 gap-6 min-w-0">
+          <div class="rounded-3xl bg-white/5 p-6 sm:p-8 space-y-5 min-w-0 overflow-hidden">
+            <div class="text-xs font-bold uppercase tracking-[0.2em] text-sage">Атмосфера без стресса</div>
+            <div class="space-y-4 min-w-0">
+              <div class="pb-4 border-b border-white/10 min-w-0">
+                <div class="text-xs text-sage/80">Продуманное зонирование пространства</div>
+                <div class="font-display font-extrabold text-2xl mt-2 tracking-wide leading-snug">
+                  Раздельные залы ожидания
+                </div>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs text-sage/80">Спокойствие для каждого пациента</div>
+                <p class="text-sm sm:text-base text-cream/90 mt-1 leading-relaxed break-words">
+                  Кошки и собаки ожидают приём в разных зонах, чтобы избежать лишнего волнения. В кабинетах поддерживается мягкий свет и тихая вентиляция без резких запахов.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-white/5 p-6 sm:p-8 space-y-4 min-w-0 overflow-hidden">
+            <div class="text-xs font-bold uppercase tracking-[0.2em] text-sage">Стандарты заботы «Хвостиков»</div>
+            <ul class="space-y-3 text-sm text-cream/90 leading-relaxed min-w-0">
+              <li class="flex items-start gap-3 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-oliveLime mt-2 shrink-0"></span>
+                <span class="min-w-0 break-words">Прозрачный план лечения и итоговая смета всегда согласуются до начала процедур.</span>
+              </li>
+              <li class="flex items-start gap-3 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-terracotta mt-2 shrink-0"></span>
+                <span class="min-w-0 break-words">Собственная лаборатория и тихий аппарат УЗИ позволяют поставить диагноз в день обращения.</span>
+              </li>
+              <li class="flex items-start gap-3 min-w-0">
+                <span class="w-2 h-2 rounded-full bg-sage mt-2 shrink-0"></span>
+                <span class="min-w-0 break-words">Поддерживаем связь с владельцем после приёма и подробно отвечаем на все вопросы по уходу.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Интерактивная форма записи на приём -->
+    <section id="booking" class="py-16 sm:py-24 reveal">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-3xl bg-white/90 p-6 sm:p-10 shadow-sm">
+          <div class="text-left max-w-xl mb-8">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-terracotta">Онлайн-запись</span>
+            <h2 class="font-display font-extrabold text-3xl text-forestInk mt-2">
+              Записаться на приём
+            </h2>
+            <p class="text-sm sm:text-base text-forestInk/75 mt-2">
+              Оставьте заявку — администратор подтвердит удобное время и подскажет, как подготовить питомца.
+            </p>
+          </div>
+
+          <form id="bookingForm" class="grid sm:grid-cols-2 gap-5" novalidate>
+            <div>
+              <label for="ownerName" class="block text-sm font-semibold text-forestInk mb-1.5">Имя владельца</label>
+              <input id="ownerName" name="ownerName" type="text" required placeholder="Например, Анна Морозова" class="w-full px-4 py-3 rounded-xl bg-cream text-forestInk placeholder:text-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+            </div>
+
+            <div>
+              <label for="phone" class="block text-sm font-semibold text-forestInk mb-1.5">Телефон</label>
+              <input id="phone" name="phone" type="tel" required placeholder="+7 (900) 000-00-00" class="w-full px-4 py-3 rounded-xl bg-cream text-forestInk placeholder:text-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+            </div>
+
+            <div>
+              <label for="pet" class="block text-sm font-semibold text-forestInk mb-1.5">Питомец</label>
+              <input id="pet" name="pet" type="text" required placeholder="Кот Барсик, 3 года" class="w-full px-4 py-3 rounded-xl bg-cream text-forestInk placeholder:text-terracotta focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+            </div>
+
+            <div>
+              <label for="serviceSelect" class="block text-sm font-semibold text-forestInk mb-1.5">Услуга</label>
+              <select id="serviceSelect" name="service" class="w-full px-4 py-3 rounded-xl bg-cream text-forestInk focus:outline-none focus:ring-2 focus:ring-terracotta/40">
+                <option value="Первичный приём терапевта">Первичный приём терапевта</option>
+                <option value="Вакцинация с осмотром">Вакцинация с осмотром</option>
+                <option value="УЗИ брюшной полости">УЗИ брюшной полости</option>
+                <option value="Ультразвуковая чистка зубов">Ультразвуковая чистка зубов</option>
+                <option value="Гигиенический груминг">Гигиенический груминг</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="visitDate" class="block text-sm font-semibold text-forestInk mb-1.5">Желаемая дата</label>
+              <input id="visitDate" name="date" type="date" required class="w-full px-4 py-3 rounded-xl bg-cream text-forestInk focus:outline-none focus:ring-2 focus:ring-terracotta/40" />
+            </div>
+
+            <div>
+              <label for="doctorSelect" class="block text-sm font-semibold text-forestInk mb-1.5">Предпочтительный врач</label>
+              <select id="doctorSelect" name="doctor" class="w-full px-4 py-3 rounded-xl bg-cream text-forestInk focus:outline-none focus:ring-2 focus:ring-terracotta/40">
+                <option value="Любой свободный специалист">Любой свободный специалист</option>
+                <option value="Елена Соколова">Елена Соколова</option>
+                <option value="Артём Воронов">Артём Воронов</option>
+                <option value="Мария Крылова">Мария Крылова</option>
+                <option value="Дмитрий Белов">Дмитрий Белов</option>
+              </select>
+            </div>
+
+            <div class="sm:col-span-2 pt-2">
+              <button type="submit" class="w-full py-3.5 rounded-2xl bg-terracotta text-cream font-semibold text-base hover:bg-forestInk transition-colors shadow-md shadow-terracotta/20">
+                Подтвердить запись
+              </button>
+            </div>
+          </form>
+
+          <div id="bookingConfirmation" class="hidden mt-6 p-5 rounded-2xl bg-sage/50 text-forestInk"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Футер -->
+  <footer id="contacts" class="bg-forestInk text-cream border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid md:grid-cols-3 gap-10">
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <svg class="w-10 h-10 brand-mark-svg" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Логотип в подвале Хвостики">
+            <defs>
+              <mask id="logoMaskFooter" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+                <rect width="1024" height="1024" fill="#FFFFFF"/>
+                <path d="M614 416C654 416 704 438 718 474C730 505 712 544 676 547C646 549 622 524 608 492C598 468 594 416 614 416Z" fill="#000000"/>
+                <path d="M566 1018C572 908 616 792 716 694C732 678 746 668 756 675C766 682 762 726 756 774C792 778 824 794 846 822C864 845 878 852 898 856C922 861 934 880 932 908C929 952 896 994 846 1014C812 1024 714 1024 566 1018Z" fill="#000000"/>
+              </mask>
+            </defs>
+            <g mask="url(#logoMaskFooter)">
+              <path d="M538 38C568 38 596 144 626 254C631 272 622 284 604 283L476 273C464 272 460 262 460 246C460 154 498 38 538 38Z" fill="#D9652B"/>
+              <path d="M706 4C734 4 762 56 802 128C884 274 996 452 1004 686C1011 878 938 996 798 1016C846 984 886 942 890 902C893 876 878 864 854 859C832 854 816 838 802 818C784 794 760 786 736 786C742 742 746 700 738 692C730 684 714 696 694 716C626 784 584 868 570 936C416 894 254 786 142 634C64 528 20 426 20 356C20 310 52 292 122 292L678 304C656 178 656 4 706 4Z" fill="#D9652B"/>
+            </g>
+            <path d="M786 812C808 812 824 824 824 842C824 862 804 884 780 884C762 884 754 868 758 848C762 828 772 812 786 812Z" fill="#D9652B"/>
+          </svg>
+          <div>
+            <div class="font-display font-extrabold text-xl leading-none" style="font-family: 'Montserrat', sans-serif;">Хвостики</div>
+            <div class="text-[10px] tracking-[0.22em] text-sage mt-1">ВЕТКЛИНИКА</div>
+          </div>
+        </div>
+        <p class="text-sm text-sage leading-relaxed">
+          Ветеринарная клиника с заботой о комфорте животных и спокойствии владельцев.
+        </p>
+      </div>
+
+      <div class="space-y-2.5 text-sm">
+        <div class="text-xs font-bold uppercase tracking-[0.2em] text-oliveLime mb-3">Контакты</div>
+        <p>г. Самара, ул. Зелёная, д. 42, корп. 1</p>
+        <p><a href="tel:+78465550194" class="hover:text-terracotta transition-colors">+7 (846) 555-01-94</a></p>
+        <p><a href="mailto:zabota@hvostiki-vet.ru" class="hover:text-terracotta transition-colors">zabota@hvostiki-vet.ru</a></p>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div class="text-xs font-bold uppercase tracking-[0.2em] text-oliveLime">Мы на связи</div>
+        <div class="flex flex-wrap gap-2">
+          <span class="px-3.5 py-1.5 rounded-full bg-white/10 text-cream text-xs font-medium">ВКонтакте</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/10 text-cream text-xs font-medium">Телеграм</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white/10 text-cream text-xs font-medium">Дзен</span>
+        </div>
+        <p class="text-xs text-sage/80 pt-2">
+          © 2026 Ветеринарная клиника «Хвостики». Все права защищены.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Данные услуг по категориям (цены в рублях)
+    const servicesData = {
+      therapy: [
+        { title: 'Первичный приём терапевта', desc: 'Осмотр, сбор анамнеза, термометрия и план обследования.', price: '1 600 ₽' },
+        { title: 'Повторный приём и контроль лечения', desc: 'Оценка динамики, корректировка дозировок и рекомендаций.', price: '1 100 ₽' },
+        { title: 'Вакцинация комплексная с осмотром', desc: 'Оформление паспорта, подбор вакцины и наблюдение.', price: '2 400 ₽' },
+        { title: 'Чипирование и регистрация', desc: 'Подкожное введение микрочипа и внесение данных в базу.', price: '1 850 ₽' },
+        { title: 'Инфузионная терапия (капельница)', desc: 'Восстановление водно-электролитного баланса под контролем врача.', price: '1 950 ₽' },
+        { title: 'Консультация по кормлению', desc: 'Подбор рациона с учётом возраста, породы и диагноза.', price: '1 200 ₽' }
+      ],
+      surgery: [
+        { title: 'Кастрация кота / кобеля', desc: 'Бережная анестезия, шовный материал и пробуждение в стационаре.', price: 'от 4 200 ₽' },
+        { title: 'Стерилизация кошки / суки', desc: 'Малоинвазивный доступ, послеоперационная попона в комплекте.', price: 'от 6 800 ₽' },
+        { title: 'Ультразвуковая чистка зубов', desc: 'Снятие зубного камня и полировка эмали под контролем анестезиолога.', price: '5 500 ₽' },
+        { title: 'Удаление молочных или больных зубов', desc: 'Атравматичная экстракция с местным обезболиванием.', price: 'от 1 500 ₽' },
+        { title: 'Обработка и ушивание ран', desc: 'Хирургическая обработка, дренаж и перевязочный набор.', price: 'от 2 900 ₽' },
+        { title: 'Удаление новообразований кожи', desc: 'Иссечение с подготовкой материала для гистологии.', price: 'от 5 900 ₽' }
+      ],
+      diagnostics: [
+        { title: 'Общий и биохимический анализ крови', desc: 'Экспресс-исследование на собственном оборудовании.', price: '2 300 ₽' },
+        { title: 'УЗИ органов брюшной полости', desc: 'Детальная визуализация с выдачей снимков и заключения.', price: '2 200 ₽' },
+        { title: 'Эхокардиография сердца', desc: 'Оценка клапанного аппарата и сократимости миокарда.', price: '2 600 ₽' },
+        { title: 'Цифровой рентген (1 проекция)', desc: 'Снимок высокого разрешения для оценки костей и лёгких.', price: '1 400 ₽' },
+        { title: 'Экспресс-тесты на инфекции', desc: 'Оперативная диагностика вирусных заболеваний за 15 минут.', price: '1 750 ₽' },
+        { title: 'Общий анализ мочи с микроскопией', desc: 'Контроль состояния почек и мочевыводящих путей.', price: '950 ₽' }
+      ],
+      grooming: [
+        { title: 'Гигиенический груминг кошек', desc: 'Вычёсывание, купание мягкими составами, стрижка когтей.', price: '2 500 ₽' },
+        { title: 'Экспресс-линька для собак', desc: 'Глубокое вычёсывание подшёрстка без использования машинки.', price: 'от 2 800 ₽' },
+        { title: 'Комплексный уход по породе', desc: 'Мытьё, сушка, модельная стрижка и уход за ушами.', price: 'от 3 400 ₽' },
+        { title: 'Подрезание когтей и обработка лап', desc: 'Комфортная процедура с бальзамом для подушечек.', price: '700 ₽' },
+        { title: 'Разбор колтунов', desc: 'Бережное распутывание с кондиционером.', price: 'от 1 100 ₽' },
+        { title: 'Чистка ушей и глаз', desc: 'Деликатная гигиена с лосьонами без спирта.', price: '650 ₽' }
+      ]
+    };
+
+    const servicesGrid = document.getElementById('servicesGrid');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+
+    function renderServices(category) {
+      const items = servicesData[category] || [];
+      servicesGrid.innerHTML = items.map(item => `
+        <div class="rounded-2xl bg-cream p-6 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display font-bold text-lg text-forestInk leading-snug">${item.title}</h3>
+              <span class="shrink-0 px-3 py-1 rounded-full bg-sage/60 text-forestInk font-display font-bold text-sm">${item.price}</span>
+            </div>
+            <p class="text-sm text-forestInk/75 mt-2.5 leading-relaxed">${item.desc}</p>
+          </div>
+          <a href="#booking" class="inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta hover:text-forestInk mt-5 transition-colors">
+            Выбрать услугу →
+          </a>
+        </div>
+      `).join('');
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        renderServices(btn.dataset.category);
+      });
+    });
+
+    renderServices('therapy');
+
+    // Мобильное меню
+    const burgerBtn = document.getElementById('burgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    burgerBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      burgerBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Выбор врача из карточек команды
+    const doctorSelect = document.getElementById('doctorSelect');
+    document.querySelectorAll('.book-doctor-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        doctorSelect.value = btn.dataset.doctor;
+        document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Форма записи на приём
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingConfirmation = document.getElementById('bookingConfirmation');
+    const visitDateInput = document.getElementById('visitDate');
+    if (visitDateInput) {
+      visitDateInput.min = new Date().toISOString().split('T')[0];
+    }
+
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ownerName = document.getElementById('ownerName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const pet = document.getElementById('pet').value.trim();
+      const service = document.getElementById('serviceSelect').value;
+      const date = document.getElementById('visitDate').value;
+      const doctor = document.getElementById('doctorSelect').value;
+
+      if (!ownerName || !phone || !pet || !date) {
+        bookingConfirmation.className = 'mt-6 p-4 rounded-2xl bg-terracotta/15 text-forestInk text-sm font-medium';
+        bookingConfirmation.textContent = 'Пожалуйста, заполните имя, телефон, данные питомца и дату приёма.';
+        bookingConfirmation.classList.remove('hidden');
+        return;
+      }
+
+      bookingConfirmation.className = 'mt-6 p-5 rounded-2xl bg-sage/60 text-forestInk text-sm leading-relaxed';
+      bookingConfirmation.innerHTML = `
+        <div class="font-display font-bold text-base mb-1">Заявка принята, ${ownerName}!</div>
+        <div>Питомец: <strong>${pet}</strong> • Услуга: <strong>${service}</strong> • Врач: <strong>${doctor}</strong> • Дата: <strong>${date}</strong>.</div>
+        <div class="mt-1 text-forestInk/80">Мы перезвоним по номеру ${phone} для подтверждения времени.</div>
+      `;
+      bookingConfirmation.classList.remove('hidden');
+      bookingForm.reset();
+    });
+
+    // Плавное появление блоков при прокрутке
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
